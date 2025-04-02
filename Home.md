@@ -5,7 +5,8 @@ Welcome to the Genome_Analysis-UU wiki!
 
 
 **Introduction**
-Marine “dead zones” occur when dissolved oxygen levels drop so low that marine life is severely restricted. In the Northern Gulf of Mexico, runoffs high in nutrients (e.g., nitrogen, phosphorus) fuel microbial blooms, which consume oxygen and create large hypoxic areas.
+
+Marine “dead zones” occur when dissolved oxygen levels drop so low that marine life is severely restricted. In the Northern Gulf of Mexico, runoffs high in nutrients which fuel microbial blooms, which consume oxygen and create large hypoxic areas.
 This project reanalyzes metagenomic and metatranscriptomic data from the region to:
 
 1. Identify major bacterial lineages (including uncultivated ones).
