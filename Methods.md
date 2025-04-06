@@ -1,3 +1,61 @@
+                        +-----------------------+
+                        |   Raw FASTQ Reads     |
+                        | (DNA & RNA)           |
+                        +----------+------------+
+                                   |
+                                   v
+                      +-------------------------+
+                      |  Quality Control        |
+                      |  & Trimming            |
+                      | (e.g., Trimmomatic)    |
+                      +-----------+-------------+
+                                   |
+                                   |  Cleaned Reads (DNA & RNA)
+                                   v
+                +------------------------------------------+
+                |         Metagenome Assembly             |
+                |         (e.g., MEGAHIT)                 |
+                +----------------+-------------------------+
+                                   |
+                        Contigs (FASTA)
+                                   |
+                                   v
+                +-----------------+------------------------+
+                |              Binning                    |
+                |        (e.g., MetaBAT)                  |
+                +----------+------------------------------+
+                           |
+                    Bins / Draft MAGs
+                           |
+                           v
+                +----------+------------------------------+
+                |       Bin Quality Assessment            |
+                |         (e.g., CheckM)                  |
+                +----------+------------------------------+
+                           |
+                           v
+                +----------+------------------------------+
+                |         Functional Annotation           |
+                |    (e.g., Prokka / eggNOG-mapper)       |
+                +----------+------------------------------+
+                           |      Annotated Bins
+                           |_____________________________
+                           |
+                           v
+      +----------------------------------------+   +---------------------------------+
+      | Map RNA Reads to Bins (BWA or similar)|   |      Coverage Estimation        |
+      | Count Expression (HTSeq, featureCounts)|   |  (DNA coverage per bin/contig) |
+      +----------------------------------------+   +---------------------------------+
+                           |                               
+             Expression Profiles & Coverage Info 
+                           |
+                           v
+          +--------------------------------------------------+
+          | Interpretation of Metabolic Roles, Community     |
+          | Composition, & Activity under Hypoxic Conditions |
+          +--------------------------------------------------+
+
+
 1. Quality Control and Trimming
 Using Trimmomatic
 
