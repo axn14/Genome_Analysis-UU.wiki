@@ -1,60 +1,30 @@
-                        +-----------------------+
-                        |   Raw FASTQ Reads     |
-                        | (DNA & RNA)           |
-                        +----------+------------+
-                                   |
-                                   v
-                      +-------------------------+
-                      |  Quality Control        |
-                      |  & Trimming            |
-                      | (e.g., Trimmomatic)    |
-                      +-----------+-------------+
-                                   |
-                                   |  Cleaned Reads (DNA & RNA)
-                                   v
-                +------------------------------------------+
-                |         Metagenome Assembly             |
-                |         (e.g., MEGAHIT)                 |
-                +----------------+-------------------------+
-                                   |
-                        Contigs (FASTA)
-                                   |
-                                   v
-                +-----------------+------------------------+
-                |              Binning                    |
-                |        (e.g., MetaBAT)                  |
-                +----------+------------------------------+
-                           |
-                    Bins / Draft MAGs
-                           |
-                           v
-                +----------+------------------------------+
-                |       Bin Quality Assessment            |
-                |         (e.g., CheckM)                  |
-                +----------+------------------------------+
-                           |
-                           v
-                +----------+------------------------------+
-                |         Functional Annotation           |
-                |    (e.g., Prokka / eggNOG-mapper)       |
-                +----------+------------------------------+
-                           |      Annotated Bins
-                           |_____________________________
-                           |
-                           v
-      +----------------------------------------+   +---------------------------------+
-      | Map RNA Reads to Bins (BWA or similar)|   |      Coverage Estimation        |
-      | Count Expression (HTSeq, featureCounts)|   |  (DNA coverage per bin/contig) |
-      +----------------------------------------+   +---------------------------------+
-                           |                               
-             Expression Profiles & Coverage Info 
-                           |
-                           v
-          +--------------------------------------------------+
-          | Interpretation of Metabolic Roles, Community     |
-          | Composition, & Activity under Hypoxic Conditions |
-          +--------------------------------------------------+
+**Steps:**
 
+1. Quality Control & Trimming
+Remove adapters and low-quality regions (e.g., with Trimmomatic) to get “clean reads.”
+
+2. Metagenome Assembly
+Assemble DNA reads into contigs (e.g., with MEGAHIT or SPAdes).
+
+3. Binning
+Group contigs into draft genomes (MAGs) by coverage and composition (e.g., MetaBAT).
+
+4. Bin Quality Assessment
+Estimate completeness and contamination of each bin (CheckM).
+
+5. Functional Annotation
+Predict genes and annotate them (e.g., Prokka, eggNOG-mapper, or other pipelines).
+
+6. Mapping RNA Reads (Expression Analysis)
+* Align metatranscriptomic reads to each bin (e.g., BWA or Bowtie2).
+* Count gene-level reads (e.g., HTSeq or featureCounts).
+* Correlate expression with coverage and annotation.
+
+7. Biological Interpretation
+Combine expression (RNA) and coverage (DNA) to see which microbes and pathways are most active, tying back to the original environmental questions 
+
+
+***
 
 1. Quality Control and Trimming
 Using Trimmomatic
