@@ -9,24 +9,24 @@ Simply fill in your answers below each question!
 
 **Q1.** What is the structure of a FASTQ file? How is the quality of the data stored in  
 the FASTQ files and how are paired reads identified?  
-**Answer:** _[Write your answer here]_
+**Answer:** 
 
 **Q2.** What is read preprocessing?  
-**Answer:** _[Write your answer here]_
+**Answer:** Preprocessing removes or trims problematic portions of reads such as adapters or low-quality bases to improve assembly accuracy. Example: Trimmomatic.
 
 **Q3.** What parameters are of interest when looking into read quality?  
-**Answer:** _[Write your answer here]_
+**Answer:** Per-base quality scores (PHRED scores), Adapter contamination, GC content, Sequence length distribution and Presence of ambiguous bases (N)
 
 ---
 
 ## Genome and Metagenome Assembly
 
 **Q4.** What does it mean to assemble genomic reads and what should the output be?  
-**Answer:** _[Write your answer here]_
+**Answer:** Genome/metagenome assembly involves taking short sequencing reads and stitching overlapping regions together to form longer contiguous sequences (contigs). Usually received as a FASTA output file. (final.contings.fa)
 
 **Q5.** What information can you get from the plots and reports given by the  
 assembler (if you get any)?  
-**Answer:** _[Write your answer here]_
+**Answer:** Summaries of contig lengths, Coverage data, contig coverage distributions, Log files regarding K-mer usage, iteration logs and memory usage.
 
 **Q6.** What intermediate steps generate informative output about the assembly?  
 **Answer:** _[Write your answer here]_
