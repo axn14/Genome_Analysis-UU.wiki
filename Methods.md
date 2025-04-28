@@ -23,6 +23,14 @@ Predict genes and annotate them (e.g., Prokka, eggNOG-mapper, or other pipelines
 7. Biological Interpretation
 Combine expression (RNA) and coverage (DNA) to see which microbes and pathways are most active, tying back to the original environmental questions 
 
+***
+
+Plan of action:
+
+| Step | Analysis          | Software      | Time       | Cores  |
+| 1    | Quality Check     | FastQC        | 20 mins    |
+| 2    | Trimming of Reads | Trimmomatic   | 30 mins    |
+| 3    | Genome Assembly   | Megahit       | 07 hours   |
 
 ***
 
