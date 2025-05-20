@@ -129,21 +129,24 @@ GTDB-Tk (Genome Taxonomy Database Toolkit) is a robust tool for assigning standa
 
 BWA (Burrows-Wheeler Aligner) is typically used to map DNA or RNA reads back to a reference genome or bin. In the context of expression mapping, I used metatranscriptomic data and mapped them back to assembled metagenome bins to measure gene expression levels across the different organisms. This provides me with identification of genes that are actively transcribed, calculates the read coverage per bin as a proxy for the transcriptional activity to then feed into HT-Seq and featureCounts for gene level quantification.
 
+![image](https://github.com/user-attachments/assets/79a04c6f-0515-4a73-8ff5-86305301509b)
+
+![D1 vs D3 expression mapping](https://github.com/user-attachments/assets/1da6173a-48f7-436f-a627-53af56b70cf3)
+
 In the code snippet attached below: "bwa mem" performs the alignment using "-t 4" for 4 threads and "samtools view -bS" converts the SAM files to BAM files which is followed by sorting and indexing.
 
 ![image](https://github.com/user-attachments/assets/247ac65e-a7e0-4882-82ac-d6e2442bb2c7)
 
+
 ## HTseq
 HTSeq is a Python base software used to count RNAseq reads that overlap with genomic features described in a GFF annotation file. Its used in metatranscriptomic workflows to generate gene level expression counts from aligned RNA reads which are stored in BAM format files. Its purpose can be enumerated as to quantify RNAseq reads to each gene, generate raw count tables for the differential expression analysis and support bacterial RNAseq data
 
-`# Run HTSeq-count on each BAM file
+`
 for BAM_FILE in ${BAM_DIR}/*_rna.bam; do
     BASENAME=$(basename "$BAM_FILE" _rna.bam)
     CLEAN_NAME=$(echo "$BASENAME" | sed 's/^D[13]//')  # Remove D1 or D3 prefix
     GFF_FILE="${GFF_DIR}/${CLEAN_NAME}/${CLEAN_NAME}.cleaned.gff"
-
     echo "Processing ${BASENAME}..."
-
 
     if [ ! -f "$GFF_FILE" ]; then
         echo "<E2><9A><A0><EF><B8><8F>  GFF file not found: $GFF_FILE. Skipping $BASENAME."
@@ -160,8 +163,20 @@ for BAM_FILE in ${BAM_DIR}/*_rna.bam; do
         "${GFF_FILE}" > "${OUTPUT_DIR}/${BASENAME}_counts.txt"
 
     echo "Counts saved to ${OUTPUT_DIR}/${BASENAME}_counts.txt"
-done`
+`
 
 The code provided above in the order from -f to {GFF_FILE} is to report the input in BAM format, sort the BAM by position, report RNAseq as stranded or unstranded, count the CDS sequences and use the ID attributes from GFF to group reads per gene.
 The results are acquired in order of the ID and not by abundance.
+
+## Abundance Mapping (BWA)
+
+Similar to expression mapping (atleast in a large section of the code), we used BWA to estimate the abundance of reconstructed genomes by mapping the reads to the .fa files. By quantifying how many reads align to each bin we infer the relative abundance/activity of different organisms ina  microbial community. Below the average bin abundances for the chosen high quality bins were evaluated and presented:
+![image](https://github.com/user-attachments/assets/dd9b36ad-4a4a-4a42-8c43-d95d8105e784)
+
+The number of reads mapped toa bin reflects the genomic abundance of the DNA of that organism in the sample. The relative coverage (high/low) is representative of its activity in the genome. Bins 322 and bin286 reflect a high level of abundance while the other bins such as bin 853 were representative of a relatively lower coverage. This inference can help us draw further conclusions into the role of the sample in the microbial community and environment
+
+
+
+
+
 
