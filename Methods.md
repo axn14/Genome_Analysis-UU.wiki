@@ -54,57 +54,105 @@ Plan of action:
 ***
 
 1. Quality Control and Trimming
-Using Trimmomatic
+Using **Trimmomatic**
 
 Approach:
-* Ran FastQC on raw reads to identify adapters or low-quality regions.
-* Used Trimmomatic to remove adapters and leading/trailing bases with low PHRED scores.
-* Re-ran FastQC on trimmed reads to ensure high-quality input data.
+- Ran FastQC on raw reads to identify adapters or low-quality regions.
+- Used Trimmomatic to remove adapters and leading/trailing bases with low PHRED scores.
+- Re-ran FastQC on trimmed reads to ensure high-quality input data.
 
 Key Files:
 * fastqc_raw/ (FastQC reports for raw reads)
 * fastqc_trimmed/ (FastQC reports for trimmed reads)
 
-2. Metagenomic Assembly
+### 2. **Metagenomic Assembly**
 Software: [Megahit](https://github.com/voutcn/megahit)
 
-Command Highlights:
+**Command Highlights:**
 --kmin-1pass to reduce memory usage.
 -t 2 (2 cores for the cluster reservation).
 
 Output: Assembled contigs in megahit_out/final_contigs.fa.
 
-3. Binning
-Software: (https://)
+### 3. **Binning**
+Software: (MetaBAT2)
 
 Approach:
-* Mapped metagenomic reads back to final_contigs.fa using bwa mem.
-* Sorted and indexed the resulting BAM files with samtools.
-* Ran MetaBAT2 to produce genome bins (MAGs) based on coverage profiles and tetranucleotide frequencies.
+- Mapped metagenomic reads back to final_contigs.fa using bwa mem.
+- Sorted and indexed the resulting BAM files with samtools.
+- Ran MetaBAT2 to produce genome bins (MAGs) based on coverage profiles and tetranucleotide frequencies.
 
-Output: Bins located in metabat_bins/, named bin.001.fa, bin.002.fa, etc.
+Output: Bins located in /home/anirudh/GA_Lab/analyses/Binning, named bin.001.fa, bin.002.fa, etc.
 
-4. Bin Evaluation
-Software: (https://github.com/???)
+### 4. **Bin Evaluation**
+Software: (QUAST and CheckM)
 
-Tasks:
-Check completeness and contamination of each bin.
-Generate basic taxonomy estimates.
+**Tasks:**
+- Check completeness and contamination of each bin.
+- Generate basic taxonomy estimates.
 
-Output:
+**Output:**
+- checkm_out/lineage_wf/ with summary tables, e.g. bins_summary.txt showing completeness, contamination, GC content, etc.
 
-checkm_out/lineage_wf/ with summary tables, e.g. bins_summary.txt showing completeness, contamination, GC content, etc.
+### 5. **Functional Annotation**
+**Tasks**
+Ran **Prokka **on each bin to identify coding sequences (CDS), rRNAs, tRNAs, and assign functional annotations.
 
-5. Functional Annotation
-Approach:
-Ran Prokka on each bin to identify coding sequences (CDS), rRNAs, tRNAs, and assign functional annotations.
+**Output:** 
+- Individual annotation folders per bin
 
-Output: Individual annotation folders per bin
+### 6. **Expression Mapping & Abundance Analysis**  
+**Software:** BWA, SAMtools  
+**Tasks:**  
+- Map trimmed reads to assembled contigs to estimate coverage depth.  
+- Calculate per-contig and per-bin abundance profiles.  
+**Output:**  
+- BAM alignment files.  
+- Coverage statistics (mean depth, breadth of coverage).  
 
-6. Metatranscriptomic Analysis
-Steps:
-* Quality Control: Same as DNA reads (FastQC + Trimmomatic).
-* Mapping: Used bwa mem or an RNA-aware aligner if needed.
-* Counting: Summarized gene-level expression with [HTSeq](https://htseq.readthedocs.io/en/release_0.9.1/count.html) or featureCounts.
 
-(Optional) Differential Expression: If comparing multiple sites/conditions, used an R package like DESeq2 to evaluate which genes are up/downregulated across oxygen gradients.
+
+### 7. **Phylogenetic Placement**  
+**Software:** GTDB-Tk  
+**Tasks:**  
+- Assign taxonomic classifications to MAGs using the Genome Taxonomy Database.  
+- Infer phylogenetic relationships between bins and reference genomes.  
+**Output:**  
+- Taxonomic summary files (domain to species level).  
+- Phylogenetic tree in Newick format.  
+
+---
+
+### 8. **Gene Expression Analysis**  
+**Software:** HTseq  
+**Tasks:**  
+- Quantify gene-level counts from mapped reads.  
+- Compare expression across samples/groups.  
+**Output:**  
+- Tab-delimited count matrix (genes × samples).  
+- Normalized expression values (TPM/FPKM).  
+
+---
+
+### 9. **Metabolic Pathway Reconstruction**  
+**Software:** eggNOG-mapper  
+**Tasks:**  
+- Annotate predicted proteins with KEGG/COG identifiers.  
+- Reconstruct metabolic pathways and functional modules.  
+**Output:**  
+- Pathway maps (e.g., KEGG pathways).  
+- Enzyme Commission (EC) number annotations.  
+
+---
+
+### 10. **Visualization**  
+**Software:** R (ggplot2, phyloseq), Python (seaborn)  
+**Tasks:**  
+- Plot coverage depth across contigs/bins.  
+- Visualize taxonomic composition (bar plots, heatmaps).  
+- Display metabolic network interactions.  
+**Output:**  
+- Publication-quality figures (PDF/PNG).  
+- Interactive visualizations (HTML via Plotly).  
+
+---
