@@ -1,28 +1,39 @@
-**Steps:**
+## Sequence of steps
 
-1. Quality Control & Trimming
-Remove adapters and low-quality regions (e.g., with Trimmomatic) to get “clean reads.”
+### 1. Quality Control and Read Processing
+- **Quality Assessment**: Raw metagenomic reads were evaluated for base quality scores, GC content, and adapter contamination using FastQC.
+- **Trimming**: Adapters and low-quality bases were removed using Trimmomatic with strict quality thresholds (Phred ≥20, min length 36bp).
 
-2. Metagenome Assembly
-Assemble DNA reads into contigs (e.g., with MEGAHIT or SPAdes).
+### 2. Genome Assembly
+- **De novo Assembly**: Trimmed reads were assembled into contigs using MEGAHIT with iterative k-mer optimization (k-mer range: 21-141). 
+- **Output**: Contig sequences and assembly statistics (N50, total length).
 
-3. Binning
-Group contigs into draft genomes (MAGs) by coverage and composition (e.g., MetaBAT).
+### 3. Binning of Metagenome-Assembled Genomes (MAGs)
+- **Binning Strategy**: Contigs were clustered into MAGs using MetaBAT2 based on coverage depth and tetranucleotide frequency.
+- **Output**: FASTA files representing draft genomes.
 
-4. Bin Quality Assessment
-Estimate completeness and contamination of each bin (CheckM).
+### 4. MAG Quality Evaluation
+- **Completeness/Contamination**: MAGs were assessed using CheckM by detecting lineage-specific single-copy marker genes.
+- **Filtering**: Only MAGs with >70% completeness and <10% contamination were retained.
 
-5. Functional Annotation
-Predict genes and annotate them (e.g., Prokka, eggNOG-mapper, or other pipelines).
+### 5. Genome Annotation
+- **Gene Prediction**: Coding sequences (CDS), rRNAs, and tRNAs were identified using Prokka.
+- **Taxonomic Classification**: MAGs were classified phylogenetically using GTDB-Tk with the Genome Taxonomy Database.
 
-6. Mapping RNA Reads (Expression Analysis)
-* Align metatranscriptomic reads to each bin (e.g., BWA or Bowtie2).
-* Count gene-level reads (e.g., HTSeq or featureCounts).
-* Correlate expression with coverage and annotation.
+### 6. Abundance Profiling
+- **Read Mapping**: Trimmed reads were aligned back to contigs using BWA-MEM to estimate coverage depth.
+- **Coverage Analysis**: Per-contig coverage was calculated using SAMtools.
 
-7. Biological Interpretation
-Combine expression (RNA) and coverage (DNA) to see which microbes and pathways are most active, tying back to the original environmental questions 
+### 7. Metabolic Potential
+- **Pathway Annotation**: Predicted proteins were functionally annotated against eggNOG to infer KEGG pathways and COG categories.
 
+### 8. Data Visualization
+- **Tools**: Coverage, taxonomy, and metabolic data were visualized using ggplot2 (R) and seaborn (Python).
+- **Plots**: Generated bar charts, heatmaps, and phylogenetic trees.
+
+### Data Availability
+- Raw reads deposited in NCBI SRA (Accession: SAMN05791315 to SAMN05791320 (DNA) and
+SAMN05791321 to SAMN05791326 (RNA))
 ***
 
 Plan of action:
