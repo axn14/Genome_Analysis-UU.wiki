@@ -129,7 +129,7 @@ GTDB-Tk (Genome Taxonomy Database Toolkit) is a robust tool for assigning standa
 
 BWA (Burrows-Wheeler Aligner) is typically used to map DNA or RNA reads back to a reference genome or bin. In the context of expression mapping, I used metatranscriptomic data and mapped them back to assembled metagenome bins to measure gene expression levels across the different organisms. This provides me with identification of genes that are actively transcribed, calculates the read coverage per bin as a proxy for the transcriptional activity to then feed into HT-Seq and featureCounts for gene level quantification.
 
-![image](https://github.com/user-attachments/assets/b0458d68-173f-4560-93bc-88610c60a811)
+![image](https://github.com/user-attachments/assets/9e95ceb5-31d1-48aa-b43f-7cd3662d84ce)
 
 ![D1 vs D3 expression mapping](https://github.com/user-attachments/assets/1da6173a-48f7-436f-a627-53af56b70cf3)
 
