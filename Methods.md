@@ -26,11 +26,12 @@ Combine expression (RNA) and coverage (DNA) to see which microbes and pathways a
 ***
 
 Plan of action:
+| Step | Analysis           | Software    | Time      | Cores |
+|------|--------------------|-------------|-----------|-------|
+| 1    | Quality Check      | FastQC      | 20 mins   | 1-2   |
+| 2    | Trimming of Reads  | Trimmomatic | 30 mins   | 4-8   |
+| 3    | Genome Assembly    | Megahit     | 07 hours  | 8-16  |
 
-| Step | Analysis          | Software      | Time       | Cores  |
-| 1    | Quality Check     | FastQC        | 20 mins    |
-| 2    | Trimming of Reads | Trimmomatic   | 30 mins    |
-| 3    | Genome Assembly   | Megahit       | 07 hours   |
 
 ***
 
