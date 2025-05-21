@@ -1,181 +1,153 @@
 # Additional Questions for a Grade 4 Analysis
 
-Here are the extra questions you can address in your Wiki.  
-Simply fill in your answers below each question!
-
 ---
 
 ## Reads Quality Control
+1. What is the structure of a FASTQ file? How is the quality of the data stored in
+the FASTQ files and how are paired reads identified?
+- The Fastq files were acquired with .fq.gz filetype and is defined by a quality score Q for corresponding bases in the sequence returning a base call error probability. The sample is read in paired end reads or with FastQ mates which onventionally distinguish between the two, in this case using a header convention that uses "/1" and "/2" to indiscate forward and reverse direction of reads. Thge "bwa mem" uses these markers to keep the two ends properly sync'ed through alignment and quantification.
 
-**Q1.** What is the structure of a FASTQ file? How is the quality of the data stored in  
-the FASTQ files and how are paired reads identified?  
-**Answer:** 
+2. What is read preprocessing?
+- Reads preprocssing refers to a set of steps that are followed to apply the raw sequencing reads (the .fq.gz) files before being fed into downstream analyses for assembly and mapping. This is a quality control step to trim the sequence of unwanted extras such as the addapter which can affect the interpretation of quality of the sequence. Most modern sequencers like Illumina often include adapter and poly-A tailing for identification and seperation which can result in large quantities of artifacts. Preprocessing eliminates these sections of the sequence to improve quality by adapter trimming, quality trimming and filtering by length. Additionally, they also filter out contaminants and do error corrections which gives us clean reads for uniform high per-base quality reads with minimal contaminants. These can be visualised from the .html files acquired.
 
-**Q2.** What is read preprocessing?  
-**Answer:** Preprocessing removes or trims problematic portions of reads such as adapters or low-quality bases to improve assembly accuracy. Example: Trimmomatic.
-
-**Q3.** What parameters are of interest when looking into read quality?  
-**Answer:** Per-base quality scores (PHRED scores), Adapter contamination, GC content, Sequence length distribution and Presence of ambiguous bases (N)
-
----
+3. What parameters are of interest when looking into read quality?
+- Since is this case FastQC was used, it would be useful to discuss the parameters that are of interest from FASTQC. It is noteworthy to mention a few key metrics, namely per-base sequence quality, per base reads quality scores, sequence length distribution, per-base N content, per sequence GC content, adapter levels, overrepresented sequences and duplicate levels. After FASTQC, scanning the resulting report.html file provides a clear understanding (as displayed in the previous section "FastQC-trimmomatic" to clearly visualise the quality of our reads.
 
 ## Genome and Metagenome Assembly
 
-**Q4.** What does it mean to assemble genomic reads and what should the output be?  
-**Answer:** Genome/metagenome assembly involves taking short sequencing reads and stitching overlapping regions together to form longer contiguous sequences (contigs). Usually received as a FASTA output file. (final.contings.fa)
+4. What does it mean to assemble genomic reads and what should the output
+be?
+- A genomic assembly contains millions of short DNA reads from the sequence and ligating (stitching) them back together to form long contiguous sequences (contigs) that in the most ideal sense, reconstruct the original genome. I used megahit for my assembly steps which uses an K-mer centric approach wherein it breaks every read into all its k-length words. It then used the de-Brujin graph that uses each of the k-mers as nodes in the reconstruction. The graph is cleaned for low covcerage k-mers which arise either from errors in sequencing or from other miscallaneous outputs including as one article suggests, from being left out. The overlaps are matches and the unambiguous paths form the contigs.
+- The final output file is a large contigs.fa file which is over 286Mb long and each entry was a contiguous stretch of assembled sequences which Megahit was confident about along with a contig length (N) size marker. Additional metrics included the N50/N90 score which indicate the assembly statistics wherein the length is >50% or >90%. A high N50 score means that a relatively large number of contiuguous assemblies were formed. The total bases should be within the 10% threshold of the target genome size. The importance of this step is further highlighted when we ran Quast and CheckM.
 
-**Q5.** What information can you get from the plots and reports given by the  
-assembler (if you get any)?  
-**Answer:** Summaries of contig lengths, Coverage data, contig coverage distributions, Log files regarding K-mer usage, iteration logs and memory usage.
+5. What information can you get from the plots and reports given by the
+assembler (if you get any)?
+- The following output was qcquired using Quast:
+![image](https://github.com/user-attachments/assets/18c9c446-44f4-47d7-ae4a-af39c9a56d5f)
 
-**Q6.** What intermediate steps generate informative output about the assembly?  
-**Answer:** _[Write your answer here]_
+The quast output was run on the results from Megahit and reverts a total understanding of the number of contigs in each length parameter, the largest contig size, the number of assemble bases from >0bp in length, the GC% of content, number of mismatches, where half the assembled bases lie in contigs (N50=~1.3Kb) and the largest coverage (N90=~30Kb).
 
-**Q7.** How many contigs do you expect? How many do you obtain?  
-**Answer:** _[Write your answer here]_
+6. What intermediate steps generate informative output about the assembly?
+- In addition to the data generated from Megahit which gave me details on contigs statistics indicating contiguity and fragmentation, read mapping from BWA assess the alignment rates anc coverage uniformity to identify missassemblies. In addition to BWA which was used for expression mapping as well as abundance checks, MetaBAT, Quast, CheckM and GTDB-Tk were used for binning, quality metric checks, completeness and contamination evaluation, and for taxonomic classifications respectively.
 
-**Q8.** What are “contigs”, “unitigs” and “scaffolds”?  
-**Answer:** _[Write your answer here]_
-
-**Q9.** Do you expect the same result between different assemblers, for the same  
-data?  
-**Answer:** _[Write your answer here]_
-
-**Q10.** What does it mean that coverage of a genome is 98% at depth of 40X?  
-**Answer:** _[Write your answer here]_
-
-**Q11.** Would you expect to see other letters than A, T, G, C in the DNA sequence of  
-an assembly? If so, what would they mean?  
-**Answer:** _[Write your answer here]_
-
----
+7. How many contigs do you expect? How many do you obtain?
+- 
+8. What are “contigs”, “unitigs” and “scaffolds”?
+9. Do you expect the same result between different assemblers, for the same
+data?
+10. What does it mean that coverage of a genome is 98% at depth of 40X?
 
 ## Assembly Evaluation
 
-**Q12.** What are the measures that we can use to summarize the quality of an  
-assembly? Name and explain at least three.  
-**Answer:** _[Write your answer here]_
-
-**Q13.** How does your assembly compare with the reference assembly? What could  
-have caused the differences?  
-**Answer:** _[Write your answer here]_
-
-**Q14.** Do you think your assembly is better/worse than the public one?  
-**Answer:** _[Write your answer here]_
-
+11. Would you expect to see other letters than A, T, G, C in the DNA sequence of
+an assembly? If so, what would they mean?
+Assembly evaluation
+12. What are the measures that we can use to summarize the quality of an
+assembly? Name and explain at least three
 ---
 
 ## Binning
 
-**Q15.** Metabat uses information about the contig coverage and tetranucleotide  
-frequency to classify contigs into bins. What are they?  
-**Answer:** _[Write your answer here]_
-
-**Q16.** Check how many contigs you have in your metagenome assembly. And look  
-at how many contigs are in your bins.  
-  1. Do the numbers add up?  
-  2. Is this expected? What does it mean?  
-**Answer:** _[Write your answer here]_
+15. Metabat uses information about the contig coverage and tetranucleotide
+frequency to classify contigs into bins. What are they?
+16. Check how many contigs you have in your metagenome assembly. And look
+at how many contigs are in your bins.
+a. Do the numbers add up?
+b. Is this expected? What does it mean?
 
 ---
 
 ## Binning Evaluation
 
-**Q17.** How does CheckM estimate the completeness of your genomes? And the  
-contamination values? Do you think this reflects the actual completeness and  
-contamination of your genomes?  
-**Answer:** _[Write your answer here]_
+17. How does CheckM estimate the completeness of your genomes? And the
+contamination values? Do you think this reflects the actual completeness and
+contamination of your genomes?
 
 ---
 
 ## Annotation
 
-**Q18.** What is the difference between structural and functional annotation?  
-**Answer:** _[Write your answer here]_
-
-**Q19.** What types of features are detected by the software? Would you trust the  
-prediction of some features over others and why?  
-**Answer:** _[Write your answer here]_
-
-**Q20.** Why is it more difficult to do the functional annotation in eukaryotic genomes?  
-**Answer:** _[Write your answer here]_
-
-**Q21.** How can you evaluate the quality of the obtained functional annotation?  
-**Answer:** _[Write your answer here]_
-
----
-
-## Homology Search
-
-**Q22.** What available variants of Blast+ are out there and what type of  
-query/database do they use?  
-**Answer:** _[Write your answer here]_
-
-**Q23.** How relevant is the output format that you choose?  
-**Answer:** _[Write your answer here]_
+18. What is the difference between structural and functional annotation?
+19. What types of features are detected by the software? Would you trust the
+prediction of some features over others and why?
+20. Why is it more difficult to do the functional annotation in eukaryotic genomes?
 
 ---
 
 ## Phylogenetic Placement
 
-**Q24.** How precise are the taxonomic IDs you got?  
-  1. How could you improve them?  
-  2. What are the implications of erroneous IDs to the analyses?  
-**Answer:** _[Write your answer here]_
+24. How precise are the taxonomic IDs you got?
+a. How could you improve them?
+b. What are the implications of erroneous IDs to the analyses?
 
 ---
 
 ## Mapping
 
-**Q25.** What are SAM files and what information can we find in them? How are BAM  
-files different from SAM files and why do we always want to have BAM instead of SAM  
-files?  
-**Answer:** _[Write your answer here]_
-
-**Q26.** What percentage of your reads map back to your contigs? Why do you think  
-that is?  
-**Answer:** _[Write your answer here]_
-
-**Q27.** What do you interpret from your read coverage differences across the  
-genome?  
-**Answer:** _[Write your answer here]_
-
-**Q28.** Do you see big differences between replicates?  
-**Answer:** _[Write your answer here]_
+25. What are SAM files and what information can we find in them? How are BAM
+files different from SAM files and why do we always want to have BAM
+instead of SAM files?
+26. What percentage of your reads map back to your contigs? Why do you think
+that is?
+27. What do you interpret from your read coverage differences across the
+genome?
 
 ---
 
 ## Read Counting
 
-**Q29.** In the metagenomics project, the data doesn’t offer enough statistical power  
-for a differential expression analysis. Why not? What can you still tell from the data  
-only from the read counts?  
-**Answer:** _[Write your answer here]_
-
-**Q30.** What is the distribution of the counts per gene (plot a histogram of read  
-counts per gene)? Are most genes expressed? How many counts would indicate that  
-a gene is expressed?  
-**Answer:** _[Write your answer here]_
+29. In the metagenomics project, the data doesn’t offer enough statistical power
+for a differential expression analysis. Why not? What can you still tell from the
+data only from the read counts?
+30. What is the distribution of the counts per gene (plot a histogram of read
+counts per gene)? Are most genes expressed? How many counts would
+indicate that a gene is expressed?
 
 ---
 
-## Expression Analyses
-
-**Q31.** If your expression results differ from those in the published article, why could  
-it be?  
-**Answer:** _[Write your answer here]_
-
-**Q32.** How do the different samples and replicates cluster together?  
-**Answer:** _[Write your answer here]_
-
-**Q33.** How did you sort your differential expression results? Why?  
-**Answer:** _[Write your answer here]_
-
-**Q34.** Do you need a normalization step? What would you normalize against? Does  
-DESeq do it?  
-**Answer:** _[Write your answer here]_
-
----
+# To get a 5:
+## Reads quality control
+1. How is the quality of your data?
+2. How important is read preprocessing for downstream analyses and why?
+3. What can generate the “fails” in FastQC that you observe in your data? Can
+these cause any problems during subsequent analyses?
+## Reads preprocessing
+4. How many reads have been discarded after trimming?
+5. How can this affect your future analyses and results?
+6. How is the quality of your data after trimming?
+7. What quality threshold did you choose for the leading/trailing/slidingwindow
+parameters, and why?
+## Genome and Metagenome Assembly
+8. What are the k-mers? What are the problems and benefits of choosing a
+small or a large k-mer?
+9. Some assemblers can include a read-correction step before doing the
+assembly. What is this step doing?
+Annotation
+10. How many features of each kind are detected in your contigs? Do you detect
+the same number of features as the authors? How do they differ?
+11. How many genes are annotated as ‘hypothetical protein’? Why is that so?
+How would you tackle that problem?
+## Binning evaluation
+12. What is the difference between the estimates of “contamination” and
+“heterogeneity”?
+13. Is it useful to have a rough ID of your assembled genome? Why?
+## Homology search
+14. What is the e-value and the bitscore? How do they relate to your database’s
+size? Do we expect low or high values of e-values and bitscores for the best
+blast matches?
+## Mapping
+15. What can cause mRNA reads not to map properly to genes in the
+chromosome? Do you expect this to differ between prokaryotic and eukaryotic
+projects?
+16. Why can there be reads that don’t align to genes? How does that relate to the
+type of sequencing data you are mapping?
+## Expression analyses
+17. What effect and implications does the p-value selection have on the
+expression results?
+18. What is the q-value and how does it differ from the p-value? Which one
+should you use to determine if the result is statistically significant?
+19. What would you do to increase the statistical power of your expression
+analysis?
 
 *(End of Document)*
 
