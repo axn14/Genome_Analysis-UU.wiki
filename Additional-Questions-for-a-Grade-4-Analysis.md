@@ -31,29 +31,45 @@ The quast output was run on the results from Megahit and reverts a total underst
 - In addition to the data generated from Megahit which gave me details on contigs statistics indicating contiguity and fragmentation, read mapping from BWA assess the alignment rates anc coverage uniformity to identify missassemblies. In addition to BWA which was used for expression mapping as well as abundance checks, MetaBAT, Quast, CheckM and GTDB-Tk were used for binning, quality metric checks, completeness and contamination evaluation, and for taxonomic classifications respectively.
 
 7. How many contigs do you expect? How many do you obtain?
-- 
+- I expected 100-1000 contigs and received approximately 1269 N50 contigs 
+
 8. What are “contigs”, “unitigs” and “scaffolds”?
+- Contigs are contiguous sequences which are uninterrupted stretches of a DNA sequence formed from overlapping reads. These are formed by merging overlapped reads. unitigs are unambiguous contiguous sequences that are derived from unique and unambiguous paths in an assembly. In comparison to contigs, these are shorter yet simpler contiguous sequences. Scaffolds on the other hand are ordered and oritented contiguous sequences which are linked by additional informations such as the paired end reads. These are the longest of the three mentioned and are much more complex.
+
 9. Do you expect the same result between different assemblers, for the same
 data?
+- No, i dont expect different results from the same assembler however after running the same assembly algorithm multiple times i notice minor changes in the contig sizes and contigs lengths that it detects. No two results returned identical.
+
 10. What does it mean that coverage of a genome is 98% at depth of 40X?
+- A Genome coverage of 98% at 40X depth means that 98% of the reference genomes base are represented in the assembly while the remaining 2% are not owing to either GC repeats or other structural complexities. The 40X depth on the other hand means each base on average, in the covered regions was sequenced 40 times providing a high confidence on the base accuracy. whilew the 98% is great for bacterial study the remaining 2% poses a significant proportion of biologically important sequences.
 
 ## Assembly Evaluation
 
 11. Would you expect to see other letters than A, T, G, C in the DNA sequence of
 an assembly? If so, what would they mean?
-Assembly evaluation
+- Yes, other letters were encountered in the sequences such as N which indicates unknown bases, R(R,Y,S,W,K,M) which indicate degenerated bases, B(B,D,H,V) indicates a larger ambiguity of bases from high uncertainity and, lower case a,t,g,c indicates soft masked repeats or transposable elements.
+
 12. What are the measures that we can use to summarize the quality of an
 assembly? Name and explain at least three
+- The following are the three quality assessment tools for assembly: L50/N50, CheckM and Quast.
+L50/N50: provides the length of the shortest contig within the top 50% of total assembly sizes while L50 indicates the number of contigs required to reach 50% of the total assembly size.
+CheckM assess the presence of evolutionarily conserved genes in the species and reports a percentage of completeness and duplication.
+Quast is a more localised tool that identifies missassemblies by aligning the reference to the contigs
 ---
 
 ## Binning
 
 15. Metabat uses information about the contig coverage and tetranucleotide
 frequency to classify contigs into bins. What are they?
+- Metabat uses contig coverage and k-mer composition (tetranucleotide frequency) classifications to classify the contigs into genome bins which display them as putative microbial genomes from the larger metagenomic data. Contig coverage reflects the abundance patterns across the multiple samples thus helping us to group contrigs which are likely originating from the same organism. From these two features we get our MAG's which are the metagenome assembled genomes.
+
 16. Check how many contigs you have in your metagenome assembly. And look
 at how many contigs are in your bins.
 a. Do the numbers add up?
+- The number of total contigs were 146,770 as taken from the "# contigs" row but not all contigs were binned as many bins had a completeness of less than 10% which might indicate a poor capture of contigs.
+
 b. Is this expected? What does it mean?
+- Some of the bins had a very high contamination despite having a 100% completion indicating really severe binning errors from merging multiple genomes while there are some bins that have less than 30% completion indicating a partial genome. I wasnt expecting this but after CheckM which becomes relavent in the next step i realise the original low N50 with 1269bp was behind the low quality binning, leaving many contings unbinned.
 
 ---
 
@@ -62,6 +78,8 @@ b. Is this expected? What does it mean?
 17. How does CheckM estimate the completeness of your genomes? And the
 contamination values? Do you think this reflects the actual completeness and
 contamination of your genomes?
+- CheckM uses lineage specific markers from a database to evaluate completeness. For each genome bin, it identifies how many essential single gene copies are present. The same marker genes are then used to assess repeats to identify duplicates which indicate cross-contamination. This is measured as a ratio of the number of duplicated markers by the total number of markers. 
+-While this can indicate levels of conservation and completeness of bins, the accuracy of the binning depends solely on the quality of the markers used for the organisms lineage so novel microbes would lack a reference and thus indicate a larger misbinning. Additionally, fragmented contigs may split the markers causing a drop in reporting of completeness. finally, the biggest drawback is that foreign genes can be flagged as contamination disregarding the possibility of horizontal gene transfer. Broadly, it can be states that strain heterogeneity can be mistaken for contamination as was found in the top 2 performs in my binning methods.
 
 ---
 
