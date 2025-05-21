@@ -26,13 +26,20 @@ Combine expression (RNA) and coverage (DNA) to see which microbes and pathways a
 ***
 
 Plan of action:
-| Step | Analysis           | Software    | Time      | Cores |
-|------|--------------------|-------------|-----------|-------|
-| 1    | Quality Check      | FastQC      | 20 mins   | 1-2   |
-| 2    | Trimming of Reads  | Trimmomatic | 30 mins   | 4-8   |
-| 3    | Genome Assembly    | Megahit     | 07 hours  | 8-16  |
-
-
+| Step | Analysis                         | Software    | Time      | Cores |
+|------|----------------------------------|-------------|-----------|-------|
+| 1    | Quality Check                    | FastQC      | 20 mins   | 1-2   |
+| 2    | Trimming of Reads                | Trimmomatic | 30 mins   | 4-8   |
+| 3    | Genome Assembly                  | Megahit     | 07 hours  | 8-16  |
+| 4    | Binning                          | MetaBAT     | 30 mins   | 4     |
+| 5    | Evaluation of bins               | CheckM      | 2-3 hours | 2     |
+| 6    | Annotation                       | Prokka      | ~1 hour   | 2     |
+| 7    | Mapping                          | BWA         | 4-6 hours | 4     |
+| 8    | Phylogenetic Placement of bins   | GTDB-Tk     | ~6 hours  | 4     |
+| 9    | Gene expression analysis         | HTseq       | ~8 hours  | 4     |
+| 10   | Abundance Mapping                | BWA         | <20 mins  | 4     |
+| 11   | Metabolic Pathway reconstruction | eggNOG      | <20 mins  | 4     |
+| 12   | Visualization                    | R           | <20 mins  | 1     |
 ***
 
 1. Quality Control and Trimming
