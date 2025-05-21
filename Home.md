@@ -1,5 +1,3 @@
-Welcome to the Genome_Analysis-UU wiki!
-
 # == Welcome to the Reanalysis of Thrash et al. 2017 ==
  Analysing the Metabolic Roles of Uncultivated Bacterioplankton in the Northern Gulf of Mexico “Dead Zone” 
 
