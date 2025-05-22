@@ -130,8 +130,10 @@ GTDB-Tk (Genome Taxonomy Database Toolkit) is a robust tool for assigning standa
 BWA (Burrows-Wheeler Aligner) is typically used to map DNA or RNA reads back to a reference genome or bin. In the context of expression mapping, I used metatranscriptomic data and mapped them back to assembled metagenome bins to measure gene expression levels across the different organisms. This provides me with identification of genes that are actively transcribed, calculates the read coverage per bin as a proxy for the transcriptional activity to then feed into HT-Seq and featureCounts for gene level quantification.
 
 ![image](https://github.com/user-attachments/assets/9e95ceb5-31d1-48aa-b43f-7cd3662d84ce)
+Here D1 and D3 are representative of the D-labelling from the oxygen regimen acquired from the same sampling campaign described in Gilles et al. 2015 where every station had an in situ dissolved oxygen measurement. The hypoxia threshold was met at ~62.5 umol/kg. D1 was measured at 132 umol/kg and D3 was below 62.5 umol/kg.
 
 ![D1 vs D3 expression mapping](https://github.com/user-attachments/assets/1da6173a-48f7-436f-a627-53af56b70cf3)
+From the image here, it is evident that D1 conditions were less favorable either due to the oxic conditions or lack of substrates leading to an overall low expression of metabolic activity. D3 on the other hand appears to provide a more optimal redox condition allowing for the metabolic pathway to function effectively. Collectively these genomes were far more transcriptionally active in D3 environment than in D1. Ahead when we discuss the results of the metabolic pathway reconstruction, this becomes more relavant as at this stage we were only evaluation expression levels of each bin in different conditions.
 
 In the code snippet attached below: "bwa mem" performs the alignment using "-t 4" for 4 threads and "samtools view -bS" converts the SAM files to BAM files which is followed by sorting and indexing.
 
@@ -147,8 +149,10 @@ The results are acquired in order of the ID and not by abundance.
 Similar to expression mapping (atleast in a large section of the code), we used BWA to estimate the abundance of reconstructed genomes by mapping the reads to the .fa files. By quantifying how many reads align to each bin we infer the relative abundance/activity of different organisms ina  microbial community. Below the average bin abundances for the chosen high quality bins were evaluated and presented:
 ![image](https://github.com/user-attachments/assets/dd9b36ad-4a4a-4a42-8c43-d95d8105e784)
 
-The number of reads mapped toa bin reflects the genomic abundance of the DNA of that organism in the sample. The relative coverage (high/low) is representative of its activity in the genome. Bins 322 and bin286 reflect a high level of abundance while the other bins such as bin 853 were representative of a relatively lower coverage. This inference can help us draw further conclusions into the role of the sample in the microbial community and environment
+The number of reads mapped to a bin reflects the genomic abundance of the DNA of that organism in the sample. The relative coverage (high/low) is representative of its activity in the genome. Bins 322 and bin286 reflect a high level of abundance while the other bins such as bin 853 were representative of a relatively lower coverage. This inference can help us draw further conclusions into the role of the sample in the microbial community and environment
 
+
+## Metabolic Pathway reconstruction:
 
 
 
