@@ -1,5 +1,8 @@
 ## Sequence of steps
 
+![image](https://github.com/user-attachments/assets/4f17a211-7665-45bd-8f6d-1a5a48d0f3eb)
+
+
 ### 1. Quality Control and Read Processing
 - **Quality Assessment**: Raw metagenomic reads were evaluated for base quality scores, GC content, and adapter contamination using FastQC.
 - **Trimming**: Adapters and low-quality bases were removed using Trimmomatic with strict quality thresholds (Phred ≥20, min length 36bp).
