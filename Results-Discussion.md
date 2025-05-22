@@ -112,6 +112,7 @@ From the results of CheckM, I infer bin359 as having the perfect score with 0 co
 Prokka is ideal for processing large batches of MAGs efficiently and reproducibly, making it a key tool in microbiome and environmental genomics studies which is why prokka is used here. Prokka provides us with an ability to predict ORFs using Prodigal and annotates the protein coding genes, tRNAs, rRNAs and rRNAs. This gives us results in .gff, .gbk, .faa, .ffn, .tbl and .txt formats
 
 for reference the bin annotations are provided below for the high quality bins 359, 853 and 366.
+
 ![image](https://github.com/user-attachments/assets/e0d3250e-297f-42d6-9e70-484324e93ec1)
 ![image](https://github.com/user-attachments/assets/fce13c5a-d955-4541-92e8-9eae509879df)
 ![image](https://github.com/user-attachments/assets/a69f3772-b870-4a95-8f01-aef9bb754b2f)
@@ -130,9 +131,11 @@ GTDB-Tk (Genome Taxonomy Database Toolkit) is a robust tool for assigning standa
 BWA (Burrows-Wheeler Aligner) is typically used to map DNA or RNA reads back to a reference genome or bin. In the context of expression mapping, I used metatranscriptomic data and mapped them back to assembled metagenome bins to measure gene expression levels across the different organisms. This provides me with identification of genes that are actively transcribed, calculates the read coverage per bin as a proxy for the transcriptional activity to then feed into HT-Seq and featureCounts for gene level quantification.
 
 ![image](https://github.com/user-attachments/assets/9e95ceb5-31d1-48aa-b43f-7cd3662d84ce)
+
 Here D1 and D3 are representative of the D-labelling from the oxygen regimen acquired from the same sampling campaign described in Gilles et al. 2015 where every station had an in situ dissolved oxygen measurement. The hypoxia threshold was met at ~62.5 umol/kg. D1 was measured at 132 umol/kg and D3 was below 62.5 umol/kg.
 
 ![D1 vs D3 expression mapping](https://github.com/user-attachments/assets/1da6173a-48f7-436f-a627-53af56b70cf3)
+
 From the image here, it is evident that D1 conditions were less favorable either due to the oxic conditions or lack of substrates leading to an overall low expression of metabolic activity. D3 on the other hand appears to provide a more optimal redox condition allowing for the metabolic pathway to function effectively. Collectively these genomes were far more transcriptionally active in D3 environment than in D1. Ahead when we discuss the results of the metabolic pathway reconstruction, this becomes more relavant as at this stage we were only evaluation expression levels of each bin in different conditions.
 
 In the code snippet attached below: "bwa mem" performs the alignment using "-t 4" for 4 threads and "samtools view -bS" converts the SAM files to BAM files which is followed by sorting and indexing.
@@ -147,9 +150,11 @@ A preliminary analysis of my top performing bin359 showed:
 <img width="627" alt="bin359 expression D1vD3 prelim data" src="https://github.com/user-attachments/assets/b612211b-4ba3-44a9-9e2a-621cbc9825b9" />
 
 Once i cleaned the ambiguous and unpaired the image was more refined, displaying the difference of expression between the samples collected in hypoxic and oxic conditions:
+
 <img width="627" alt="bin359 Expression D1vD3" src="https://github.com/user-attachments/assets/ac592916-bade-43c0-ad4e-639e01a4fb1b" />
 
 The same was observed for the other bins:
+
 <img width="627" alt="bin853 expression D1vD3" src="https://github.com/user-attachments/assets/72be1a2f-1ace-41bc-afed-544558ee35f0" />
 <img width="627" alt="bin491 expression D1vD3" src="https://github.com/user-attachments/assets/054ce576-10ca-46d8-963b-f2378fa756b9" />
 <img width="627" alt="bin395 expression D1vD3" src="https://github.com/user-attachments/assets/054365bf-a511-40e1-b6c2-861bca90b2a2" />
