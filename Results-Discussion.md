@@ -143,11 +143,23 @@ HTSeq is a Python base software used to count RNAseq reads that overlap with gen
 
 The code provided for htseq in the order from -f to {GFF_FILE} is to report the input in BAM format, sort the BAM by position, report RNAseq as stranded or unstranded, count the CDS sequences and use the ID attributes from GFF to group reads per gene.
 The results are acquired in order of the ID and not by abundance.
+A preliminary analysis of my top performing bin359 showed:
+<img width="627" alt="bin359 expression D1vD3 prelim data" src="https://github.com/user-attachments/assets/b612211b-4ba3-44a9-9e2a-621cbc9825b9" />
+
+Once i cleaned the ambiguous and unpaired the image was more refined, displaying the difference of expression between the samples collected in hypoxic and oxic conditions:
+<img width="627" alt="bin359 Expression D1vD3" src="https://github.com/user-attachments/assets/ac592916-bade-43c0-ad4e-639e01a4fb1b" />
+
+The same was observed for the other bins:
+<img width="627" alt="bin853 expression D1vD3" src="https://github.com/user-attachments/assets/72be1a2f-1ace-41bc-afed-544558ee35f0" />
+<img width="627" alt="bin491 expression D1vD3" src="https://github.com/user-attachments/assets/054ce576-10ca-46d8-963b-f2378fa756b9" />
+<img width="627" alt="bin395 expression D1vD3" src="https://github.com/user-attachments/assets/054365bf-a511-40e1-b6c2-861bca90b2a2" />
+<img width="627" alt="bin180 expression D1vD3" src="https://github.com/user-attachments/assets/b1692633-d28e-4ae1-9a6f-8e9d4e4b9596" />
 
 ## Abundance Mapping (BWA)
 
 Similar to expression mapping (atleast in a large section of the code), we used BWA to estimate the abundance of reconstructed genomes by mapping the reads to the .fa files. By quantifying how many reads align to each bin we infer the relative abundance/activity of different organisms ina  microbial community. Below the average bin abundances for the chosen high quality bins were evaluated and presented:
 ![image](https://github.com/user-attachments/assets/dd9b36ad-4a4a-4a42-8c43-d95d8105e784)
+The overall abundance was tabularised as follows to indicate prevalance of certain binned organisms over others.
 
 The number of reads mapped to a bin reflects the genomic abundance of the DNA of that organism in the sample. The relative coverage (high/low) is representative of its activity in the genome. Bins 322 and bin286 reflect a high level of abundance while the other bins such as bin 853 were representative of a relatively lower coverage. This inference can help us draw further conclusions into the role of the sample in the microbial community and environment
 
@@ -155,6 +167,28 @@ The number of reads mapped to a bin reflects the genomic abundance of the DNA of
 ## Metabolic Pathway reconstruction:
 
 
+eggNOG-mapper is the functional annotation tool of choice here, it uses precomputed ortholog information from the eggNOG database which was used to acertain the assigned gene functions from nucleotide sequences. Since it is well-suited for annotating metagenome-assembled genomes (MAGs) and transcriptomes and since it is widely used in microbiome, metagenomics, and genome annotation workflows i used the eggNOG-mapper herein.
+
+`emapper.py -i "$FAA" \
+    -o "${OUT_DIR}/${BASENAME}_annot" \
+    --cpu 4 \
+    --itype proteins \
+    --output_dir "$OUT_DIR"`
+
+Using hidden Markov model (HMM) profiles and DIAMOND-based fast sequence alignment, eggNOG-mapper matches query sequences to orthologous groups, then transfers annotations based on the functional profiles of those groups. This includes KEGG Orthologs (KOs), COG categories, Gene Ontology (GO) terms, EC enzyme numbers, and more. It provides both high-level pathway information and specific gene function predictions, enabling downstream metabolic pathway reconstruction and gene enrichment analysis. [EggNOG-mapper](https://github.com/eggnogdb/eggnog-mapper/wiki)
+
+The output of eggNOG-mapper included a comprehensive tab-delimited .annotations file, where each row corresponds to a predicted gene. Columns contain query names, best-matching orthologs, taxonomic level of assignment, and functional annotations such as KO terms, COGs, GO categories, and EC numbers. These outputs can be directly used to associate genes with known biological processes or pathways. These annotations were merged with gene expression data (e.g., from HTSeq) to link functional potential with transcriptional activity, revealing which pathways are most active under different environmental conditions.
+
+![image](https://github.com/user-attachments/assets/a6a9b83f-acd0-4950-bd4c-bf06059a6fde)
+
+From this list of upregulated orthologs it was now evident that a majority of the upregulated orthologs were associated with different stages of the metabolic pathway. Noteworthy mention, that a majority of the genes were associated with Cytochrome c synthesis and protonation steps of the metabolic cycle. ortholog K11784 was associated with cyclic dehypoxanthinyl futalosine synthase and K07250 was associated with the Propanoate metabolism as 4-aminobutyrate aminotransferase. Additionally, many orthologs were associated with DNA excision and damage repair, namely: K03703 and K03553. The other orthologs identified are largely associated with amino acid metabolism, translation and ribosomal transport.
+K03703 stood out from the large cluster of orthologs as it was found in bin359 and in bin853. Upon further investigation, it was evident that K03703 which was an excinuclease ABC subunit C, which is a critical component in the DNA repair systems in Bacteria is found in hypoxic cells, wherein the activity of the UvrC subunit, a component of the excinuclease ABC enzyme, is likely influenced by the altered cellular environment. i.e. hypoxic conditions. UvrC doesn't directly bind to the damaged DNA, it instead plays a crucial role in recognizing the UvrB-DNA complex and making incisions on either side of the lesion.
 
 
+## Conclusion
 
+By combining high quality bins, read-based expression (HTSeq) quantification, and functional annotation using eggNOG-mapper—I was able to identify clear patterns of transcriptional upregulation in D3 (hypoxic) samples compared to D1 (oxic). Genes associated with KEGG orthologs involved in anaerobic respiration, organic matter degradation, and stress response pathways showed a marked increase in activity under hypoxic conditions. In correlation to the study by Thrash et al. 2017, Bins affiliated with Gammaproteobacteria (Chromatiales, Arenicellales), Marinisomatota, and Planctomycetota were identified and an increased expression level of CAZymes and terminal reductases, indicate active involvement in toxic subtrate turnover and redox-driven energy metabolism. My expression analysis confirmed low activity of Actinobacterial lineages in D3, supporting the conclusion that oxygen-rich specialists become less transcriptionally active in mid and sub oxic zones, while anaerobic lineages dominate the community’s metabolic output. This aligns well with the reference paper's observation that "metabolic plasticity" is a key trait among dominant taxa in the dead zone.
+
+Genome annotations allowed us to understand the presence of multiple unclassified lineages with previously unknown role, each with a distinct metabolic role relavent to the oxygen depleted marine zone. The metabolic roles pertaining to the sylfur cycling and hydrocarbon degradation were not discussed in this section of my analysis but would form a crucial base for further study by correlating the phylogenetical placed MAG's against the HTseq data which could give further insight into the nutrient cycling in the environment and between the bacteria. atleast 8 different bacterial groups and 3 archea were observed. hypoxia drives the selection for microbes in this environment and the microbes capability and adaptability to alter respiration determines its survivability. a large proportion of contigs were left incompletely linked. Future work would entail the incorporation of long read data with multiple binning tools for improved MAG classification.
+
+In sum, my study highlights how metagenome and expression based analysis reveals functional transitions between oxic and hypoxic states. And, this also confirms that the microbial community is not merely surviving in low-oxygen conditions, but is actively transforming nitrogen, sulfur, and carbon in its environment, contributing directly to the maintenance and progression of seasonal hypoxia in the Gulf of Mexico.
