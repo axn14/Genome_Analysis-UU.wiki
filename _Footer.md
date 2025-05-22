@@ -1,0 +1,3 @@
+Note to reader:
+
+I was not able to capitalise on the abundance data to ascertain abundance of certain genomes to certain environments as thoroughly as i would have liked. the high numbers in bin322 and bin286 are mildly misleading as they had a very high level of contamination as well. Nevertheless, they were still essential to understand the role these heterogenous bins may have played in the envirornment. If i have missed anything in my analysis, i look forward to your review. Thanks
