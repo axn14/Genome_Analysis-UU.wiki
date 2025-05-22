@@ -86,17 +86,28 @@ contamination of your genomes?
 ## Annotation
 
 18. What is the difference between structural and functional annotation?
+-structural annotation refers to the identification of where genes and other features are located (ORF's, rRNA,tRNA repeat regions) in the genome. Functional annotations on the other hand assign biological meaning to the strcturally annoted features,thereby predicting not just its role but also the pathways and associated orthologous groups.
+
 19. What types of features are detected by the software? Would you trust the
 prediction of some features over others and why?
+- structural features identify the CDS, tRNAs, rRNAs and other repeating regions in the genome while functional features relate to the KEGG orthologs and GO terms.
+- Overall, yes i trust the prediction as it is proven to have a high confidence of HMM hits. I am not so certain for when it encounters hypothetical and experimental proteins (DUF labelled)
+
 20. Why is it more difficult to do the functional annotation in eukaryotic genomes?
+- Eukaryotic genomes are much more complex since they contain introns and exons making prediction of genes much harder from a structural annotations perspective. Additionally, one gene can produce multple proteins using mRNA isoforms which complicates function prediction. Eukaryotic genomic sequences evolve much more rapidly and are far less conserved across a taxa while prokaryotes have more complete and manually curated pathway databases which makes it easier for database searches.
 
 ---
 
 ## Phylogenetic Placement
 
 24. How precise are the taxonomic IDs you got?
+-atleast 80% of the IDs were acquired from the GTDB-Tk process. There were multiple NA cells and this could be due to poor binning or incomplete MAGs, or even with no close reference to exist in the GTDB database.
+
 a. How could you improve them?
+- During my initial check when i got poor Bins with high contamination, i tried using refineM to increase completeness and reduce contamination. This was not needed later as i changed the parameters of my binning which gave me better bins. But a another steps i would take to improve bins would be to manually inspect my marker genes using CheckM.
+
 b. What are the implications of erroneous IDs to the analyses?
+- Poor ID's could result in bin misclassification which would lead to incorrect inferences regarding the metabolic roles on the assumed taxonomy and incorrect ecological inferences from the misinterpreted expression profiles. Additionally, erroneous IDs would result in downstream mapping errors.
 
 ---
 
@@ -105,10 +116,15 @@ b. What are the implications of erroneous IDs to the analyses?
 25. What are SAM files and what information can we find in them? How are BAM
 files different from SAM files and why do we always want to have BAM
 instead of SAM files?
+- SAM files (sequence alignment map) is a .txt file that stores alignment information between the reference genome and sequence reads. It includes several details such as the read name, map quality (MAPQ), mapping position and strand, reference contig ID, read orientation and paired end info, etc. BAM files are compressed versions of SAM files which are much smaller and faster to read. These are essential for IGV and htseq-count.
+
 26. What percentage of your reads map back to your contigs? Why do you think
 that is?
+- An average of 8% reads map back to my contigs for all the selected bins. This is likely due to contamination and fragmented assembly. It could also be due to poor quality bin reads.
+
 27. What do you interpret from your read coverage differences across the
 genome?
+- I received a read coverage which was low and uneven, i suspect this is the case due to strain heterogeneity playing a role in addition to the contamination. Despite having high completeness at 100% for some bins, i had a contamination in some samples reported at 350-400
 
 ---
 
@@ -117,9 +133,19 @@ genome?
 29. In the metagenomics project, the data doesn’t offer enough statistical power
 for a differential expression analysis. Why not? What can you still tell from the
 data only from the read counts?
+- I didnt use any known biological replicates in my analysis to estimate within group variability. I was able to, at any given stage use a single sample in oxic and hypoxic conditions to test whether the observed expression differences are reproducible or plain noise. Since this was a metagenomic project, it covers multiple species which dilutes the results to sparse counts per gene which makes variance estimates unreliable. I cannot identify false positives or false negatives in this analysis.
+- From the raw read counts, i can estimate a broad trend in expression between the genes within a bin using log2 fold changes. I could gather functional insights using the same log2 fold changes in genes related to dentrification and sulfur reduction which is biologically relavant. I can still recreate a pathway by mapping the highly expressed genes to KEGG pathways
+
 30. What is the distribution of the counts per gene (plot a histogram of read
 counts per gene)? Are most genes expressed? How many counts would
 indicate that a gene is expressed?
+
+![image](https://github.com/user-attachments/assets/a08555eb-85aa-4885-b082-bb926a7b9d70)
+
+- A vast majority is lowly expressed with only about 30 genes that are highly expressed in hypoxic condition. A threshold count >100 indicates strong expression and a biologically active state but anything >5 is detected even if as weak expression.
+
+![image](https://github.com/user-attachments/assets/dc766695-6620-4e05-b85f-c18491626ecf)
+
 
 ---
 
