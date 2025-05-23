@@ -29,7 +29,8 @@ Repository Structure
 * Wiki pages: Documentation of methods, results, and discussion.
 
 
-# Note to Self: (exclude from grading)
+## Note to Self: (exclude from grading)
+This section contains a brief summary of important questions from the paper for reference during writing and is also meant to be a reference to fresh readers of my work for later.
 
 In Thrash et al. (2017) (“Metabolic roles of uncultivated bacterioplankton lineages in the northern Gulf of Mexico ‘dead zone’,” mBio 8\:e01017-17), the authors set out to discover who’s doing what when bottom‐water dissolved oxygen collapses below \~2 mg L⁻¹:
 
@@ -62,7 +63,7 @@ These uncultivated groups were most abundant and transcriptionally active in the
 
 ---
 
-### 4. Key takeaway
+### 4. Takeaway
 
 Under Gulf “dead-zone” hypoxia, many of the dominant bacterioplankton are not your classical aerobes or nitrifiers, but instead cosmopolitan “Microbial Dark Matter” clades (MGII, SAR406, SAR202, ACD39, PAUC34f) that co-express both high-affinity oxygen‐respiration systems and alternative respiratory pathways (nitrate, nitrite, sulfur), plus suites of carbohydrate‐degrading enzymes tuned to break down marine polysaccharides. Meanwhile, the obligate fermenters (Parcubacteria, Peregrinibacteria) lurk in micro-anoxic niches at low abundance.
 
