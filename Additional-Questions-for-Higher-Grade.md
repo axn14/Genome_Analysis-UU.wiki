@@ -152,46 +152,114 @@ indicate that a gene is expressed?
 # To get a 5:
 ## Reads quality control
 1. How is the quality of your data?
+- The raw RNA data had higher level of uncertainity as shown below:
+
+![image](https://github.com/user-attachments/assets/3092a132-d351-4729-9ed7-da31c2c02ab2)
+
+- However, after trimming the quality of the data was far improved as shown below:
+
+![image](https://github.com/user-attachments/assets/40310f7f-a8cb-404f-a6c0-b90906f4ee06)
+
+- So based on the FastQC reports the quality of my data can be considered as high. Per-base quality scores were mostly above Q30, which is indicative of high-confidence base calls. However, it is typical with Illumina reads, that there's a noticeable drop in quality toward the 3' ends of the reads. This was addressed during preprocessing through adapter removal and quality trimming using Trimmomatic. The adapter content flagged by FastQC was significant in the raw reads but was effectively removed after trimming. GC content was distributed well and fell within the expected range for mixed microbial communities suggesting no obvious contamination. Sequence duplication levels were within a moderate range, consistent with a diverse community and decent library complexity. 
+
+![image](https://github.com/user-attachments/assets/3fcae699-694f-4ddf-a85e-a3d62399144a)
+
+
+Finally, overrepresented sequences and low-complexity k-mers were identified pre-trimming but resolved post-QC.
+
 2. How important is read preprocessing for downstream analyses and why?
+- Read preprocessing is important in any sequencing piepline, especially here considering it is a metagenomic project where complexity was high and errors would have a domino effect on the results downstream. Preprocesiing in this regards helped ensure that the reads entering assembly, binning or mapping are of sufficient quality to yield meaningful results. In my data, trimming removed low quality 3' ends and adapter contamination from the libraries, both of which could introduce artifacts and artificial overlaps during assembly.
+
 3. What can generate the “fails” in FastQC that you observe in your data? Can
 these cause any problems during subsequent analyses?
+- Typically, "Fails" in the FastQC step would be those metrics that fell outside the requisite thresholds. In my dataset, the untrimmed RNA reads showed "fails" in the per-base sequence content, sequence duplications, overrepresented sequences and adapter content. yes, failing to address some of these fails early on could cause misinterpretation of data giving false reads during mapping and phylogenetic placement steps as the bases would be binned incorrectly.
+
 ## Reads preprocessing
 4. How many reads have been discarded after trimming?
+- For just one sample, over 470,378bp of reads were discarded post trimming which accounts for nearly 36% of the sequence length.
+
 5. How can this affect your future analyses and results?
+- While trimming is essential to remove low-quality bases and adapters, losing such a substantial portion of data reduces overall sequencing depth, which can in turn lower assembly quality, fragment contigs, and limit the recovery of low-abundance genomes. In expression analysis, fewer reads can reduce sensitivity for lowly expressed genes making it harder to distinguish true biological variation from noise. However, keeping poor quality reads could introduce significant problems such as misassemblies or false annotations, in hindsight, this trade-off was necessary.
+
 6. How is the quality of your data after trimming?
+- After trimmomatic, nearly all quality metrics passed except for warning signs given for the metrics associated with sequence duplication levels, overrepresented sequences, per tile sequence composition and sequence length distribution. Since none had failed the sequence quality is acceptable to proceed for binning. The FastQC wiki mentions that minor warnings re common in biological datasets and "may not" hinder analysis depending on the context of the analysis.
+
 7. What quality threshold did you choose for the leading/trailing/slidingwindow
 parameters, and why?
+- I used Leading:3 \ Trailing: 3 \ SlidingWindow:4:15 which was for trimming the bases from the start of each read if below a quality score of Q3, trim bases from the end of each read below Q3 and to scan the reads in a sliding window of 4 bases that terminate when the average Phred score in the window falls below Q15. I used these as it was the suggested frame and because it isnt as aggressive to discard high quality data. Higher degradation would need higher cutoffs.
+
 ## Genome and Metagenome Assembly
 8. What are the k-mers? What are the problems and benefits of choosing a
 small or a large k-mer?
+- K-mers are a substring of length k that are extracted from a sequence. These K-mers are what allow us to build a de Brujin graph which Megahit uses to reconstruct the genomes from the short sequencing reads. Small k-mers are better for assembling low abundance reads and have a higher sensitivity for fragmented genomes which in turn increases the graph's complexity however this increases the risks of missassemblies due to repeat K-mers. A large K-mer is better for known and documented long read sequences saving time and resources for repeat resolutions anc cleaner assemblies.
+For my analysis i used k=3: '--k-list 69,79,89'
+
 9. Some assemblers can include a read-correction step before doing the
 assembly. What is this step doing?
+- The read-correction step in genome assembly is where the assembler tries to identify and fix sequencing errors in the raw reads before building the assembly graph. Megahit (as i have used) does not include a read-correction step under teh assumption that they are high quality reads.
+
 Annotation
 10. How many features of each kind are detected in your contigs? Do you detect
 the same number of features as the authors? How do they differ?
+- Each Prokka bin output provides me with 5-6 parameters in addition to a base organism title which includes number of contigs, number of bases, CDS (in bp), rRNA, tRNA and tmRNA. an example of my prokka output for bin359 is shown below.
+
+![image](https://github.com/user-attachments/assets/12c63e20-270c-43f4-9113-9ba141bfbd12)
+
+My selected features were different from those of the author as Thrash et al. detects over 20 high quality bins owing to a much lower start point for k-mers and larger number of K mers in comparison. The author had lesser contamination reported in the high completeness bins. Additionally, Thrash et al may have used a custom pipeline while i used Prokka and later eggNOG-mapper for annotation. largely the number of tRNAs and CDS fell within a similar range as that of Thrash et al.
+
 11. How many genes are annotated as ‘hypothetical protein’? Why is that so?
 How would you tackle that problem?
+- A list of the number of "hypothetical proteins" is provided below:
+
+![image](https://github.com/user-attachments/assets/a40634dc-3d9d-4c7b-82dd-3c385a1e92cf)
+
+- This is likely because a) lack of significant matches in databases, b) since many of the bins come from poorly characterized taxa or c)incomplete databases
+- To tackle this, i used eggNOG-mapper (which was intended for metabolic pathway reconstruction) which provided me with a little more insight into what their functional role might be or where they were acquired from. Additionally, HTseq data is relavant here as hypothetical proteins that express highly might have a strong biological role even if the function is yet unknown.
+
 ## Binning evaluation
 12. What is the difference between the estimates of “contamination” and
 “heterogeneity”?
+- Contamination is reported using marker genes from multiple organisms. These are redundant and when a MAG contains multiple single copy marker genes, CheckM detects these and reports them as a contamination. Strain heterogeneity on the other hand is a measurement of strain variations present within bins. This is indicative of strain difversity to prove that these organisms are not completely identical. 
+
 13. Is it useful to have a rough ID of your assembled genome? Why?
+- Yes, having a rough ID of my assembled genomes is beneficial as i can infer potential ecological roles based on the identified lineages which then allows me to compare abundance and activity. Each ID is associated with a taxonomic group which allows me to understand its role, for example: In this paper, to identify the impact of the environment (hypoxic dead-zone), metabolic potential (aerobic vs anaerobic respiration) and habitat preference (oxic vs hypoxic). This allowed me to expand my understanding of the expression of the Nitrospinota (chromatiales) which prefer hypoxic conditions due to denitrification or the Gammaprotobacteria which is diverse but fuels the sulphur cycle and they collectively play a role in the dead-zone further.
+
 ## Homology search
+
 14. What is the e-value and the bitscore? How do they relate to your database’s
 size? Do we expect low or high values of e-values and bitscores for the best
 blast matches?
+- I did not use homology search in my research and analysis. but e-values and bitscore are metrics to evaluate how well a query sequence aligns with a reference sequence in the databse (example: BLAST). Bitscore measures quality while e-value estimates the number of alignments expected based on probability of chance occurance.
+
 ## Mapping
 15. What can cause mRNA reads not to map properly to genes in the
 chromosome? Do you expect this to differ between prokaryotic and eukaryotic
 projects?
+- Based on metatranscriptomic analyses performed, there are several factors that can influence poor mapping of mRNA reads. A few noteworthy mentions are:
+1. incomplete genome assemblies
+2. Errors in annotation (start/stop errors)
+3. Contamination
+- I worked on prokaryotes and know that unlike eukaryotes, prokaryotes do not have introns, the sequences contain a single transcript for each gene and prokaryotes do not contain polyadenylated ends while mapping eukaryotes requires the awareness of introns, they are much more complex and contain multiple repeat regions and polyadenylated ends. Additionally, most tools that i used such as BWA are not suitable for eukaryotes. mapping failures in prokaryotic projects would usually stem from incomplete assemblies, bin misalignments or gaps in annotation.
+
 16. Why can there be reads that don’t align to genes? How does that relate to the
 type of sequencing data you are mapping?
+- Reads can fail to align in MAG's due to unannoted regions or genes that were not included in the .gff file. It could also be due to either poor read quality or if the reads were from unassembled organisms. Something i covered in the "Results discussion" section of this Wiki also talks about how HGTs could also be the cause of a misalignment of reads.
+- For my metagenomic project, the reads may fail for the DNA if the reference biuns are incomplete or in the case of RNA, if the reads originate from contaminated transcripts.
+
 ## Expression analyses
 17. What effect and implications does the p-value selection have on the
 expression results?
+- I used HTseq which unlike DESeq2 did not give a seperate p-value but regardless the p-value is indicative of the significance of which genes are differentially expressed. Under the null hypothesis, there would be no difference between the conditions however a p-value>x, where x is the predetermined threshold of significance would imply that a gene's expression did not occur by chance. This is important as it would have helped me draw a more robust biological conclusion.
+
 18. What is the q-value and how does it differ from the p-value? Which one
 should you use to determine if the result is statistically significant?
+- The q value is meant to inform on the proportions of false positives i could expect to encounter. The Q-value is calculated using false discovery rates (FDR). q value is also referred to as the adjusted p-value.
+
 19. What would you do to increase the statistical power of your expression
 analysis?
+- Something my project lacks is the availability of biological replicates but if i had those i would be able to run intra-bin variations beyond just D1 and D3 checks (i.e hypoxic vs oxic per bin). I would increase the read depth if possible to cover more low expressed genes and remove the low count genes from my abundance analysis to improve the statistical strength of my results.
 
-*(End of Document)*
+**please note that Expression Analysis was not a part of my research but I have tried to answer the theoretical elements of the section as best to my knowledge**
+
+*End*
 
