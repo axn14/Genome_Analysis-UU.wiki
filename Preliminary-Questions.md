@@ -22,10 +22,9 @@ Key steps include:
    * Clustering contigs with similar coverage and composition into bins, each bin ideally representing a draft genome of one microbe.
 
 7. What are the steps involved in assigning genomes to various taxonomic units?
-* CheckM or similar tools assess completeness and contamination by analyzing universal marker genes.
-* Phylogenetic placement using concatenated ribosomal proteins to see how each bin clusters with known references.
-* 16S rRNA gene analysis to refine taxonomic identity.
-* Functional annotation by searching for certain marker genes to confirm or refine the classification.
+* CheckM assess completeness and contamination by analyzing universal marker genes.
+* Phylogenetic placement with GTDB-Tk to see how each bin clusters with known references.
+* Functional annotation by comparing HTSeq data with EggNOG-mapper to search for certain marker genes to confirm or refine the classification.
 
 8. What are the metabolic functions discovered in the study? How would you do it in practice?
 * They found that many uncultivated lineages perform aerobic respiration, nitrogen and sulfur cycling (e.g., nitrate reduction, DNRA), and complex carbon degradation.
