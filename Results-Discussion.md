@@ -30,7 +30,12 @@ Trimmomatic is used as a successor tool to QC checks which functions by removing
 (The images shown above are to give a brief understanding of the differences between the trimmed and untrimmed RNA sequence quality)
 
 ### Interpretation:
+The trimming process, used—LEADING:3, TRAILING:3 and SLIDINGWINDOW:4:15 were designed to trim low-quality bases from the ends, perform quality-based trimming across windows and remove the very short reads.
+FastQC reports for both forward and reverse trimmed reads (SRR4342137_1_paired and SRR4342137_2_paired) for these samples passed key quality checks, including per-base sequence quality and GC content, indicating that the cleaned reads were high quality and appropriate for downstream applications like assembly and RNA mapping.
 
+In contrast, the unpaired reads (SRR4342137_1_unpaired & SRR4342137_2_unpaired) displayed lower quality overall. Warnings or failures in modules such as “Per Tile Sequence Quality” suggest that these reads might have been affected by sequencing errors, which is expected for reads that only barely meet trimming thresholds.
+
+Nonetheless, since this analysis focuses on the high-quality paired reads, the overall dataset remains robust. By filtering out poor-quality and suboptimal reads, Trimmomatic improved the reliability of downstream analyses by reducing noise and the risk of errors in assembly or mapping.
 
 ## Genome Assembly (Megahit)
 Genome assembly is a foundational step in metagenomic analysis which converts short DNA sequencing reads into longer contig sequences that represent the genetic content of individual organisms in a sample. For this project, I employed MEGAHIT which is an fast and memory efficient assembler optimized for assembling complex metagenomic datasets from short reads.
